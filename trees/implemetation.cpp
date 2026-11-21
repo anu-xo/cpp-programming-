@@ -29,6 +29,8 @@ int countLeaves(TreeNode* root){
     return countLeaves(root -> left) + countLeaves(root -> right);
 }
 
+
+
 int main(){
     TreeNode* root = new TreeNode(1);
     root -> left = new TreeNode(2);
