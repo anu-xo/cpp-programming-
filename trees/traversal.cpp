@@ -23,10 +23,10 @@ int sumOfNodes(TreeNode* root){
     return left + right + root -> val;
 }
 
-int countLeaves(TreeNode* root){
-    if(!root) return 0;
-    if(!root -> left && !root -> right) return 1;
-    return countLeaves(root -> left) + countLeaves(root -> right);
+bool iscountLeaves(TreeNode* root){
+    if(!root) return false;
+    if(!root -> left && !root -> right) return true;
+    return iscountLeaves(root -> left) + iscount   Leaves(root -> right);
 }
 
 void preorder(TreeNode* root){
@@ -50,6 +50,13 @@ postorder (root -> right);
 cout << root -> val << endl;
 }
 
+void destroyTree(TreeNode* root){
+    if (!root) return;
+    destroyTree(root -> left);
+    destroyTree(root -> right);
+    delete root;
+}
+
 int main(){
     TreeNode* root = new TreeNode(1);
     root -> left = new TreeNode(2);
@@ -67,4 +74,6 @@ int main(){
     inorder(root);
     cout << "Postorder Traversal: " << endl;
     postorder(root);
+    cout << "Destroying the tree..." << endl;
+    destroyTree(root);
 }
