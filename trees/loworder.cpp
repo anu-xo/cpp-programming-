@@ -10,23 +10,21 @@ struct TreeNode{
     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
 };
 
-void lowOrder(TreeNode* root){
+void levelOrder(TreeNode* root){
     if (!root) return;
     queue<TreeNode*> q;
     q.push(root);
-
-    while(!q.empty()){
+    while (!q.empty()){
         int size = q.size();
-        for (int i = 0; i < size; i++){
+        for (int i =0; i < size; i++){
             TreeNode* node = q.front();
             q.pop();
             cout << node -> val << " ";
             if (node -> left) q.push(node -> left);
-            if (node -> right) q.push(node -> right);
+            if (node -> right) q.push(node -> right); 
         }
         cout << endl;
     }
-
 }
 
 int main(){
@@ -38,5 +36,5 @@ int main(){
     root -> right -> left = new TreeNode(6);
     root -> left -> right -> left = new TreeNode(7);
     cout << "Level order traversal of binary tree is: " << endl;
-    lowOrder(root);
+    levelOrder(root);
 }
